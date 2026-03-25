@@ -1,0 +1,37 @@
+services:
+  # --- AIOps Application ---
+  aiops-app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - USE_MOCK_LLM=true
+      - USE_MOCK_EMBEDDINGS=true
+      - NOTIFICATION_MODE=cli
+      - CHROMADB_DIR=/app/data/chromadb
+      - INCIDENT_DB_PATH=/app/data/incidents.db
+      - AUTO_EXECUTE_THRESHOLD=0.90
+    volumes:
+      - aiops-data:/app/data
+    depends_on:
+      - alertmanager
+
+  # --- Prometheus (alert source) ---
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml
+
+  # --- Alertmanager (routes alerts to AIOps webhook) ---
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    ports:
+      - "9093:9093"
+    volumes:
+      - ./prometheus/alertmanager.yml:/etc/alertmanager/alertmanager.yml
+
+volumes:
+  aiops-data:

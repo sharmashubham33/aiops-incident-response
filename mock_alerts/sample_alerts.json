@@ -1,0 +1,27 @@
+{
+  "version": "4",
+  "groupKey": "{}:{alertname=\"HighCPUUsage\"}",
+  "status": "firing",
+  "receiver": "aiops-webhook",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "HighCPUUsage",
+        "severity": "warning",
+        "instance": "pod-order-processor-7d4b8c:8080",
+        "job": "kubernetes-pods",
+        "service": "order-processor",
+        "namespace": "production"
+      },
+      "annotations": {
+        "summary": "CPU usage above 90% on order-processor",
+        "description": "Pod order-processor-7d4b8c has been using >90% CPU for 5 minutes. Possible thread pool exhaustion or retry storm.",
+        "runbook_url": "https://runbooks.example.com/high-cpu"
+      },
+      "startsAt": "2024-01-15T14:23:47Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "fingerprint": "abc123def456"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+groups:
+  - name: demo_alerts
+    rules:
+      - alert: HighCPUUsage
+        expr: vector(1)  # Always fires in demo mode
+        for: 0m
+        labels:
+          severity: warning
+          service: order-processor
+          instance: "pod-order-processor-7d4b8c:8080"
+          job: kubernetes-pods
+        annotations:
+          summary: "CPU usage above 90% on order-processor"
+          description: "Pod order-processor-7d4b8c has been using >90% CPU for 5 minutes. Possible thread pool exhaustion or retry storm."
+          runbook_url: "https://runbooks.example.com/high-cpu"

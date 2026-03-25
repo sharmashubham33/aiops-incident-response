@@ -1,0 +1,27 @@
+{
+  "version": "4",
+  "groupKey": "{}:{alertname=\"DatabaseConnectionExhausted\"}",
+  "status": "firing",
+  "receiver": "aiops-webhook",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "DatabaseConnectionExhausted",
+        "severity": "critical",
+        "instance": "postgres-primary:5432",
+        "job": "database",
+        "service": "postgres",
+        "namespace": "production"
+      },
+      "annotations": {
+        "summary": "Database connection pool exhausted",
+        "description": "PostgreSQL connection pool utilization is at 98%. Active connections: 95 of 100 max. Multiple application pods may be leaking connections.",
+        "runbook_url": "https://runbooks.example.com/db-connections"
+      },
+      "startsAt": "2024-01-15T14:45:33Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "fingerprint": "db456conn789"
+    }
+  ]
+}
